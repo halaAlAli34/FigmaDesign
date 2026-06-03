@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --background: #fff;
+  --foreground: #000;
+  --primary: #142257;
+  --primary-accent: #1f3584;
+  --primary-foreground: #fff;
+  --primary-muted: #9ea3b5;
+  --secondary: #15b2f5;
+  --secondary-foreground: #fff;
+  --surface: #f3f5f9;
+  --surface-foreground: #545971;
+  --muted: #545971;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a   { text-decoration: none; color: inherit; }
+
+/* ─── Nav link ─── */
+.nav-link {
+  font-size: 14px; font-weight: 500;
+  color: var(--primary-foreground);
+  transition: opacity .2s;
+}
+.nav-link:hover { opacity: .75; }
+
+/* ─── Buttons ─── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--secondary); color: #fff;
+  font-family: var(--font-sans); font-weight: 600; font-size: 13px;
+  border-radius: 9999px; padding: 10px 22px;
+  border: none; cursor: pointer;
+  transition: filter .2s, transform .15s; white-space: nowrap;
+}
+.btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+/* ─── Container ─── */
+.container {
+  width: 100%; max-width: 1160px;
+  margin: 0 auto; padding: 0 24px;
+}
+
+/* ─── Pip divider ─── */
+.pip {
+  display: block; width: 32px; height: 3px;
+  border-radius: 99px; background: var(--secondary);
+  margin: 0 auto 20px;
+}
+
+/* ─── Service icon box ─── */
+.svc-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  background: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-bottom: 14px;
+}
+
+/* ─── Slider dots ─── */
+.slider-dot {
+  width: 24px; height: 6px; border-radius: 99px;
+  background: var(--primary-muted); border: none;
+  cursor: pointer; transition: background .2s, width .2s; padding: 0;
+}
+.slider-dot.active { background: var(--secondary); width: 36px; }
+
+/* ─── Blog tag ─── */
+.blog-tag {
+  display: inline-block; padding: 4px 12px; border-radius: 99px;
+  background: var(--surface); color: var(--muted);
+  font-size: 11px; font-weight: 600;
+}
+
+/* ─── FAQ ─── */
+.faq-row { border-bottom: 1px solid #e5e7eb; padding: 18px 0; }
+.faq-row:first-child { border-top: 1px solid #e5e7eb; }
+.faq-question {
+  width: 100%; background: none; border: none; text-align: left;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 600;
+  color: var(--foreground); cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 0;
+}
+.faq-answer {
+  font-size: 14px; color: var(--muted); line-height: 1.65;
+  overflow: hidden; max-height: 0;
+  transition: max-height .35s ease, padding .35s ease;
+}
+.faq-answer.open { max-height: 300px; padding-top: 10px; }
+
+/* ─── Newsletter input ─── */
+.newsletter-input {
+  flex: 1; min-width: 0; border: none; outline: none;
+  background: transparent; font-family: var(--font-sans);
+  font-size: 14px; color: var(--primary); padding: 0;
+}
+.newsletter-input::placeholder { color: var(--primary-muted); }
+
+
+.form-input {
+  width: 100%; padding: 12px 16px;
+  border: 1.5px solid #e5e7eb; border-radius: 10px;
+  font-family: var(--font-sans); font-size: 14px; color: var(--foreground);
+  outline: none; transition: border-color .2s; background: #fff;
+}
+.form-input:focus { border-color: var(--secondary); }
+.form-input::placeholder { color: var(--primary-muted); }
+textarea.form-input { resize: vertical; min-height: 120px; }
+
+/* ═══════════════════════════════════
+   RESPONSIVE — breakpoints for every
+   grid across the whole site
+   ═══════════════════════════════════ */
+
+/* ── Navbar ── */
+@media (max-width: 768px) {
+  .nav-desktop { display: none !important; }
+  .nav-badge   { display: none !important; }
+  .nav-burger  { display: flex !important; }
+}
+@media (min-width: 769px) {
+  .nav-burger  { display: none !important; }
+}
+
+/* ── Hero ── */
+@media (max-width: 768px) {
+  .hero-main { grid-template-columns: 1fr !important; }
+  .hero-worker { display: none !important; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-main { grid-template-columns: 140px 1fr 140px !important; }
+  .hero-worker img { height: 340px !important; }
+}
+
+/* ── Professional ── */
+@media (max-width: 768px) {
+  .pro-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
+  .pro-img  { order: -1; }
+  .pro-img > div { max-width: 260px !important; margin: 0 auto; }
+  .pro-feat { grid-template-columns: 1fr !important; }
+}
+
+/* ── Services ── */
+@media (max-width: 900px)  { .svc-grid { grid-template-columns: repeat(2,1fr) !important; } }
+@media (max-width: 540px)  { .svc-grid { grid-template-columns: 1fr !important; } }
+
+/* ── Fast & Friendly ── */
+@media (max-width: 768px) {
+  .ff-top  { grid-template-columns: 1fr !important; gap: 20px !important; padding-bottom: 32px !important; }
+  .ff-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+}
+
+/* ── How It Works ── */
+@media (max-width: 768px) {
+  .hiw-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
+}
+
+/* ── Reviews ── */
+@media (max-width: 560px) {
+  .rev-card  { padding: 0 44px !important; }
+  .rev-prev  { left: 0 !important; }
+  .rev-next  { right: 0 !important; }
+}
+
+/* ── Blog ── */
+@media (max-width: 900px) { .blog-grid { grid-template-columns: repeat(2,1fr) !important; } }
+@media (max-width: 580px) { .blog-grid { grid-template-columns: 1fr !important; } }
+
+/* ── FAQ ── */
+@media (max-width: 768px) {
+  .faq-outer   { grid-template-columns: 1fr !important; gap: 32px 0 !important; }
+  .faq-divider { display: none !important; }
+}
+
+
+
+/* ── CTA Banner ── */
+@media (max-width: 768px) {
+  .cta-wrap  { grid-template-columns: 1fr !important; }
+  .cta-right { display: none !important; }
+}
+
+/* ── Footer ── */
+@media (max-width: 768px) {
+  .footer-grid  { grid-template-columns: 1fr 1fr !important; }
+  .footer-brand { grid-column: 1 / -1 !important; }
+}
+@media (max-width: 480px) {
+  .footer-grid  { grid-template-columns: 1fr !important; }
+  .nl-wrap      { flex-direction: column !important; gap: 16px !important; }
+  .nl-form      { width: 100% !important; min-width: unset !important; flex-direction: column !important; }
+}
